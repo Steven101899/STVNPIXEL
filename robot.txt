@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://steven101899.github.io/STVNPIXEL/sitemap.xml
