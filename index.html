@@ -715,7 +715,7 @@
     $('#ix-close').addEventListener('click', () => closeIndex());
 
     const demoModal = $('#demo-modal'), demoFrame = $('#demo-frame');
-    function openDemo() { state.demo = true; demoModal.hidden = false; demoFrame.src = 'order-stub-demo.html'; $('#demo-close').focus(); }
+    function openDemo() { state.demo = true; demoModal.hidden = false; demoFrame.src = 'kiosk-demo-v7.html'; $('#demo-close').focus(); }
     function closeDemo() { state.demo = false; demoModal.hidden = true; demoFrame.removeAttribute('src'); }
     demoModal.addEventListener('click', e => { if (e.target.closest('[data-demo-close]')) closeDemo(); });
 
