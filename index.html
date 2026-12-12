@@ -179,7 +179,7 @@
     .ix-close { position: fixed; top: 22px; right: var(--pad); z-index: 46; }
 
     /* ---------- about ---------- */
-    .about { position: fixed; inset: 0; z-index: 50; overflow: auto; padding: 100px var(--pad) 90px; background: rgba(5,5,5,.93); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); opacity: 0; visibility: hidden; transition: opacity .45s, visibility 0s .45s; scrollbar-width: thin; scrollbar-color: #2a3240 transparent; }
+    .about { --ab-pad: 100px; position: fixed; inset: 0; z-index: 50; overflow: auto; padding: 100px var(--pad) 90px; background: rgba(5,5,5,.93); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); opacity: 0; visibility: hidden; transition: opacity .45s, visibility 0s .45s; scrollbar-width: thin; scrollbar-color: #2a3240 transparent; }
     .about.open { opacity: 1; visibility: visible; transition-delay: 0s; }
     .ab-close { position: fixed; top: 22px; right: var(--pad); z-index: 51; }
     .ab-head h3 { max-width: 11em; margin: 20px 0 0; font: 600 clamp(46px, 8.6vw, 136px)/.9 var(--sans); letter-spacing: -.055em; text-wrap: balance; }
@@ -200,6 +200,23 @@
     .ab-ph em { position: absolute; left: 12px; bottom: 10px; font: 500 9px var(--mono); letter-spacing: .2em; font-style: normal; color: #fff; text-shadow: 0 1px 10px #000; opacity: 0; transition: opacity .3s; }
     .ab-ph:hover em { opacity: 1; }
     .ab-empty { grid-column: 1/-1; column-span: all; padding: 60px 20px; border: 1px dashed var(--line); border-radius: 14px; text-align: center; font: 500 10px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
+    .ab-story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: clamp(32px, 6vw, 96px); margin-top: clamp(30px, 5vw, 60px); align-items: start; }
+    .ab-ch { min-height: 80vh; display: flex; flex-direction: column; justify-content: center; padding: 6vh 0; opacity: .25; transition: opacity .7s ease; }
+    .ab-ch.active { opacity: 1; }
+    .ab-n { display: block; margin-bottom: 24px; font: 500 11px var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+    .ab-ch p { max-width: 540px; margin: 0 0 22px; font-size: 16px; line-height: 1.78; color: #a3acb9; }
+    .ab-ch p.lead { font-size: clamp(22px, 2.3vw, 32px); line-height: 1.38; letter-spacing: -.025em; color: var(--ink); }
+    .ab-ch p.quote { padding-left: 20px; border-left: 1px solid var(--accent); font-size: clamp(17px, 1.5vw, 20px); color: #dbe1ea; }
+    .ab-ch .actions { margin-top: 18px; }
+    .ab-stage { position: sticky; top: calc(92px - var(--ab-pad)); height: calc(100vh - 130px); display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 14px; }
+    .ab-frame { position: relative; height: calc(100% - 34px); max-width: 100%; aspect-ratio: 2 / 3; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: #0b0e13; cursor: zoom-in; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+    .ab-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.12); clip-path: inset(100% 0 0 0); transition: opacity .9s ease, transform 1.5s cubic-bezier(.2,.8,.2,1), clip-path 1s cubic-bezier(.7,0,.2,1); }
+    .ab-frame img.on { opacity: 1; transform: none; clip-path: inset(0); }
+    .ab-frame .ab-empty { position: absolute; inset: 0; display: grid; place-items: center; border: 0; }
+    .ab-cap { display: flex; justify-content: space-between; align-items: center; gap: 20px; width: min(100%, calc((100vh - 164px) * 2 / 3)); font: 500 10px var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--mute); }
+    .ab-cap span:last-child { color: var(--ink); }
+    .ab-more { margin-top: 40px; padding-top: 40px; border-top: 1px solid var(--line); }
+    .ab-more .ab-gal { margin-top: 24px; columns: 3; }
     .lb { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: rgba(3,4,6,.95); opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
     .lb.open { opacity: 1; visibility: visible; transition-delay: 0s; }
     .lb img { max-width: min(92vw, 1400px); max-height: 82vh; border-radius: 10px; object-fit: contain; box-shadow: 0 30px 90px rgba(0,0,0,.6); }
@@ -239,8 +256,13 @@
       .detail { top: auto; left: 8px; right: 8px; bottom: 8px; width: auto; height: 66vh; padding: 22px 20px; transform: translateY(calc(100% + 30px)); }
       .detail dl div { grid-template-columns: 80px 1fr; }
       .ix-list { grid-template-columns: 1fr; }
-      .about { padding-top: 84px; }
-      .ab-grid { grid-template-columns: 1fr; }
+      .about { padding-top: 84px; --ab-pad: 84px; }
+      .ab-story { grid-template-columns: 1fr; gap: 0; }
+      .ab-stage { order: -1; z-index: 3; top: calc(64px - var(--ab-pad)); height: 44vh; padding: 8px 0 26px; align-items: center; background: linear-gradient(#050505 90%, transparent); }
+      .ab-frame { height: 100%; aspect-ratio: 4 / 5; }
+      .ab-cap { display: none; }
+      .ab-ch { min-height: 62vh; padding: 3vh 0; }
+      .ab-more .ab-gal { columns: 2; }
       .pl { padding: 10px 12px; }
     }
     @media (min-width: 821px) and (max-width: 1100px) { .hint .long { display: none; } .hint .short { display: inline; } }
@@ -312,17 +334,25 @@
       <h3>Where Creativity <span>Meets Code</span></h3>
       <div class="ab-roles"><span>Layout artist</span><span>Photographer</span><span>Photobook designer</span><span>Developer</span></div>
     </header>
-    <div class="ab-grid">
-      <div class="ab-text">
-        <p class="lead">Hi, I’m Steven Vasquez—a layout artist, photographer, and photobook designer with a rediscovered passion for software development.</p>
-        <p>My journey back into coding started not in a classroom, but right at my desk in the photo studio. When management mandated that all printed package outputs must carry our official logo or watermark, I saw an opportunity to put my free time—and my background as a former BSIT undergraduate—to good use. I set out to build a custom tool to automate the watermarking process.</p>
-        <p>To be honest, the start was rough. Building the app from scratch proved harder than I expected, and I eventually hit a wall, lost motivation, and shelved the project for two months. Everything changed when I discovered PyCharm. Finding a development environment that felt intuitive reignited my drive. I jumped back in, pushed through the challenges, and finally launched my very first working watermarking app.</p>
-        <p>That single breakthrough got me hooked. Seeing how a few lines of code could save hours of repetitive studio work inspired me to build even more tools tailored for creative workflows. Among all the projects I’ve developed so far, my personal favorite is the Studio Order Stub app—a system born directly out of real-world studio needs.</p>
-        <p class="quote">Today, I bridge the gap between visual design and practical automation. I know I still have a long way to go and plenty more to learn, but I couldn't be happier to have found my way back to coding—building tools that make everyday creative work a little bit easier, one app at a time.</p>
-        <div class="actions"><button class="btn primary" id="ab-stub" type="button">Meet ORDER STUB ↗</button><button class="btn" id="ab-orbit" type="button">Explore the apps</button></div>
+    <div class="ab-story">
+      <div class="ab-chapters">
+        <article class="ab-ch"><span class="ab-n">01 — The studio desk</span>
+          <p class="lead">Hi, I’m Steven Vasquez—a layout artist, photographer, and photobook designer with a rediscovered passion for software development.</p>
+          <p>My journey back into coding started not in a classroom, but right at my desk in the photo studio. When management mandated that all printed package outputs must carry our official logo or watermark, I saw an opportunity to put my free time—and my background as a former BSIT undergraduate—to good use. I set out to build a custom tool to automate the watermarking process.</p></article>
+        <article class="ab-ch"><span class="ab-n">02 — Hitting the wall</span>
+          <p>To be honest, the start was rough. Building the app from scratch proved harder than I expected, and I eventually hit a wall, lost motivation, and shelved the project for two months. Everything changed when I discovered PyCharm. Finding a development environment that felt intuitive reignited my drive. I jumped back in, pushed through the challenges, and finally launched my very first working watermarking app.</p></article>
+        <article class="ab-ch"><span class="ab-n">03 — The breakthrough</span>
+          <p>That single breakthrough got me hooked. Seeing how a few lines of code could save hours of repetitive studio work inspired me to build even more tools tailored for creative workflows. Among all the projects I’ve developed so far, my personal favorite is the Studio Order Stub app—a system born directly out of real-world studio needs.</p></article>
+        <article class="ab-ch"><span class="ab-n">04 — Today</span>
+          <p class="quote">Today, I bridge the gap between visual design and practical automation. I know I still have a long way to go and plenty more to learn, but I couldn't be happier to have found my way back to coding—building tools that make everyday creative work a little bit easier, one app at a time.</p>
+          <div class="actions"><button class="btn primary" id="ab-stub" type="button">Meet ORDER STUB ↗</button><button class="btn" id="ab-orbit" type="button">Explore the apps</button></div></article>
       </div>
-      <div class="ab-gal" id="ab-gal" aria-label="Photos"></div>
+      <div class="ab-stage" id="ab-stage">
+        <div class="ab-frame" id="ab-frame" role="button" tabindex="0" aria-label="Open photo"></div>
+        <div class="ab-cap"><span id="ab-cap-l">Photo A</span><span id="ab-cap-n">01 / 04</span></div>
+      </div>
     </div>
+    <section class="ab-more" id="ab-more" hidden><div class="kicker">More frames</div><div class="ab-gal" id="ab-gal" aria-label="More photos"></div></section>
   </section>
 
   <div class="lb" id="lb" role="dialog" aria-label="Photo viewer" aria-hidden="true" inert>
@@ -800,18 +830,39 @@
       }
       return found;
     }
+    const frameEl = $('#ab-frame'), moreEl = $('#ab-more'), capL = $('#ab-cap-l'), capN = $('#ab-cap-n');
+    const chapters = [...aboutEl.querySelectorAll('.ab-ch')], CH = chapters.length;
+    let stageImgs = [], curCh = -1, stageIdx = 0, zTop = 1;
+    function showStage(i) {
+      if (!stageImgs.length) return;
+      const idx = Math.min(i, stageImgs.length - 1); stageIdx = idx;
+      stageImgs.forEach((im, k) => { if (k === idx) { im.style.zIndex = ++zTop; im.classList.add('on'); } else if (im.classList.contains('on')) setTimeout(() => { if (stageIdx !== k) im.classList.remove('on'); }, 1000); });
+      const L = photos[idx].L.toUpperCase();
+      capL.textContent = `Photo ${L}`; capN.textContent = `${pad2(idx + 1)} / ${pad2(stageImgs.length)}`;
+    }
+    function setCh(i) { if (i === curCh) return; curCh = i; chapters.forEach((c, k) => c.classList.toggle('active', k === i)); showStage(i); }
+    const chIO = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) setCh(chapters.indexOf(en.target)); }), { root: aboutEl, rootMargin: '-45% 0px -45% 0px' });
+    chapters.forEach(c => chIO.observe(c));
+    frameEl.addEventListener('click', () => { if (photos && photos.length) openLb(stageIdx); });
+    frameEl.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && photos?.length) { e.preventDefault(); openLb(stageIdx); } });
     function renderGallery() {
-      galEl.innerHTML = photos.length ? photos.map((p, i) => `<button class="ab-ph" type="button" data-i="${i}" aria-label="Open photo ${p.L.toUpperCase()}"><img src="${p.src}" width="${p.w}" height="${p.h}" loading="lazy" alt="Steven Vasquez, photo ${p.L.toUpperCase()}"><em>Photo ${p.L.toUpperCase()}</em></button>`).join('') : '<div class="ab-empty">Photos coming soon</div>';
+      const n = Math.min(CH, photos.length);
+      frameEl.innerHTML = n ? photos.slice(0, n).map((p, i) => `<img src="${p.src}" alt="Steven Vasquez, photo ${p.L.toUpperCase()}">`).join('') : '<div class="ab-empty">Photos coming soon</div>';
+      stageImgs = [...frameEl.querySelectorAll('img')];
+      const extra = photos.slice(CH);
+      moreEl.hidden = !extra.length;
+      galEl.innerHTML = extra.map((p, k) => `<button class="ab-ph" type="button" data-i="${k + CH}" aria-label="Open photo ${p.L.toUpperCase()}"><img src="${p.src}" width="${p.w}" height="${p.h}" loading="lazy" alt="Steven Vasquez, photo ${p.L.toUpperCase()}"><em>Photo ${p.L.toUpperCase()}</em></button>`).join('');
       galObserver?.disconnect();
       galObserver = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); galObserver.unobserve(en.target); } }), { root: aboutEl, threshold: .1 });
-      galEl.querySelectorAll('.ab-ph').forEach((f, i) => { f.style.transitionDelay = (i % 2) * 120 + 'ms'; galObserver.observe(f); });
+      galEl.querySelectorAll('.ab-ph').forEach((f, i) => { f.style.transitionDelay = (i % 3) * 120 + 'ms'; galObserver.observe(f); });
+      if (curCh >= 0) showStage(curCh);
     }
     async function openAbout() {
       if (state.panel) closeDetail();
       if (state.indexOpen && !docBody.classList.contains('fallback')) closeIndex(true);
       state.about = true; aboutFocus = document.activeElement;
       aboutEl.removeAttribute('inert'); aboutEl.setAttribute('aria-hidden', 'false'); aboutEl.classList.add('open');
-      docBody.classList.add('locked'); aboutEl.scrollTop = 0;
+      docBody.classList.add('locked'); aboutEl.scrollTop = 0; setCh(0);
       setTimeout(() => $('#ab-close').focus({ preventScroll: true }), 150);
       if (photos === null) { photos = []; photos = await loadPhotos(); renderGallery(); }
     }
