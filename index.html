@@ -66,7 +66,7 @@
     @keyframes ld { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
 
     /* ---------- pill nav ---------- */
-    .pill { position: fixed; z-index: 30; top: 16px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 4px; padding: 6px 6px 6px 16px; border: 1px solid var(--line); border-radius: 999px; background: rgba(14,15,18,.55); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); box-shadow: 0 10px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06); white-space: nowrap; }
+    .pill { position: fixed; z-index: 60; top: 16px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 4px; padding: 6px 6px 6px 16px; border: 1px solid var(--line); border-radius: 999px; background: rgba(14,15,18,.55); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); box-shadow: 0 10px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06); white-space: nowrap; }
     .brand { display: flex; align-items: center; gap: 10px; padding-right: 16px; margin-right: 4px; border-right: 1px solid var(--line); text-decoration: none; font: 600 12px var(--sans); letter-spacing: .16em; }
     .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px var(--accent); }
     .pl { padding: 10px 15px; border: 0; border-radius: 999px; background: none; color: var(--mute); font: 500 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; transition: color .2s, background .2s, filter .2s; }
@@ -178,6 +178,37 @@
     .ix-empty { grid-column: 1/-1; padding: 40px 0; color: var(--mute); }
     .ix-close { position: fixed; top: 22px; right: var(--pad); z-index: 46; }
 
+    /* ---------- about ---------- */
+    .about { position: fixed; inset: 0; z-index: 50; overflow: auto; padding: 100px var(--pad) 90px; background: rgba(5,5,5,.93); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); opacity: 0; visibility: hidden; transition: opacity .45s, visibility 0s .45s; scrollbar-width: thin; scrollbar-color: #2a3240 transparent; }
+    .about.open { opacity: 1; visibility: visible; transition-delay: 0s; }
+    .ab-close { position: fixed; top: 22px; right: var(--pad); z-index: 51; }
+    .ab-head h3 { max-width: 11em; margin: 20px 0 0; font: 600 clamp(46px, 8.6vw, 136px)/.9 var(--sans); letter-spacing: -.055em; text-wrap: balance; }
+    .ab-head h3 span { color: var(--accent); }
+    .ab-roles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+    .ab-roles span { padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px; font: 500 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #c5ccd7; background: rgba(255,255,255,.03); }
+    .ab-grid { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: clamp(32px, 6vw, 96px); margin-top: clamp(40px, 6vw, 80px); align-items: start; }
+    .ab-text p { max-width: 560px; margin: 0 0 22px; font-size: 16px; line-height: 1.78; color: #a3acb9; }
+    .ab-text p.lead { font-size: clamp(20px, 2vw, 27px); line-height: 1.42; letter-spacing: -.02em; color: var(--ink); }
+    .ab-text p.quote { padding-left: 20px; border-left: 1px solid var(--accent); color: #dbe1ea; }
+    .ab-text .actions { margin-top: 34px; }
+    .ab-gal { columns: 2; column-gap: 14px; }
+    .ab-ph { position: relative; display: block; width: 100%; margin: 0 0 14px; padding: 0; overflow: hidden; break-inside: avoid; border: 1px solid var(--line); border-radius: 14px; background: #0b0e13; cursor: zoom-in; opacity: 0; transform: translateY(34px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1), border-color .25s; }
+    .ab-ph.in { opacity: 1; transform: none; }
+    .ab-ph img { display: block; width: 100%; height: auto; transition: transform .9s cubic-bezier(.2,.8,.2,1), filter .4s; filter: saturate(.92) brightness(.95); }
+    .ab-ph:hover { border-color: var(--accent); }
+    .ab-ph:hover img { transform: scale(1.045); filter: none; }
+    .ab-ph em { position: absolute; left: 12px; bottom: 10px; font: 500 9px var(--mono); letter-spacing: .2em; font-style: normal; color: #fff; text-shadow: 0 1px 10px #000; opacity: 0; transition: opacity .3s; }
+    .ab-ph:hover em { opacity: 1; }
+    .ab-empty { grid-column: 1/-1; column-span: all; padding: 60px 20px; border: 1px dashed var(--line); border-radius: 14px; text-align: center; font: 500 10px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
+    .lb { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: rgba(3,4,6,.95); opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
+    .lb.open { opacity: 1; visibility: visible; transition-delay: 0s; }
+    .lb img { max-width: min(92vw, 1400px); max-height: 82vh; border-radius: 10px; object-fit: contain; box-shadow: 0 30px 90px rgba(0,0,0,.6); }
+    .lb button { position: absolute; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.05); color: var(--ink); font: 500 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; padding: 12px 16px; }
+    .lb button:hover { border-color: var(--accent); }
+    .lb .lb-x { top: 22px; right: var(--pad); }
+    .lb .lb-p { left: var(--pad); top: 50%; } .lb .lb-n { right: var(--pad); top: 50%; }
+    .lb .lb-c { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); font: 500 11px var(--mono); letter-spacing: .2em; color: var(--mute); }
+
     /* ---------- demo modal ---------- */
     .demo-modal { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 18px; }
     .demo-modal[hidden] { display: none; }
@@ -208,6 +239,8 @@
       .detail { top: auto; left: 8px; right: 8px; bottom: 8px; width: auto; height: 66vh; padding: 22px 20px; transform: translateY(calc(100% + 30px)); }
       .detail dl div { grid-template-columns: 80px 1fr; }
       .ix-list { grid-template-columns: 1fr; }
+      .about { padding-top: 84px; }
+      .ab-grid { grid-template-columns: 1fr; }
       .pl { padding: 10px 12px; }
     }
     @media (min-width: 821px) and (max-width: 1100px) { .hint .long { display: none; } .hint .short { display: inline; } }
@@ -222,6 +255,7 @@
 
   <header class="pill" id="pill">
     <a class="brand" href="#top" id="brand" aria-label="STVN Pixel, back to start"><span class="brand-dot"></span>STVN PIXEL</a>
+    <button class="pl" id="open-about" type="button">About</button>
     <button class="pl" id="open-index" type="button">Index</button>
     <button class="pl cta" id="open-app" type="button">Open app ↗</button>
   </header>
@@ -269,6 +303,34 @@
       </div>
     </div>
     <div class="ix-list" id="ix-list"></div>
+  </div>
+
+  <section class="about" id="about" role="dialog" aria-label="About Steven Vasquez" aria-hidden="true" inert>
+    <button class="btn ab-close" id="ab-close" type="button">Close ✕</button>
+    <header class="ab-head">
+      <div class="kicker">About · Steven Vasquez</div>
+      <h3>Where Creativity <span>Meets Code</span></h3>
+      <div class="ab-roles"><span>Layout artist</span><span>Photographer</span><span>Photobook designer</span><span>Developer</span></div>
+    </header>
+    <div class="ab-grid">
+      <div class="ab-text">
+        <p class="lead">Hi, I’m Steven Vasquez—a layout artist, photographer, and photobook designer with a rediscovered passion for software development.</p>
+        <p>My journey back into coding started not in a classroom, but right at my desk in the photo studio. When management mandated that all printed package outputs must carry our official logo or watermark, I saw an opportunity to put my free time—and my background as a former BSIT undergraduate—to good use. I set out to build a custom tool to automate the watermarking process.</p>
+        <p>To be honest, the start was rough. Building the app from scratch proved harder than I expected, and I eventually hit a wall, lost motivation, and shelved the project for two months. Everything changed when I discovered PyCharm. Finding a development environment that felt intuitive reignited my drive. I jumped back in, pushed through the challenges, and finally launched my very first working watermarking app.</p>
+        <p>That single breakthrough got me hooked. Seeing how a few lines of code could save hours of repetitive studio work inspired me to build even more tools tailored for creative workflows. Among all the projects I’ve developed so far, my personal favorite is the Studio Order Stub app—a system born directly out of real-world studio needs.</p>
+        <p class="quote">Today, I bridge the gap between visual design and practical automation. I know I still have a long way to go and plenty more to learn, but I couldn't be happier to have found my way back to coding—building tools that make everyday creative work a little bit easier, one app at a time.</p>
+        <div class="actions"><button class="btn primary" id="ab-stub" type="button">Meet ORDER STUB ↗</button><button class="btn" id="ab-orbit" type="button">Explore the apps</button></div>
+      </div>
+      <div class="ab-gal" id="ab-gal" aria-label="Photos"></div>
+    </div>
+  </section>
+
+  <div class="lb" id="lb" role="dialog" aria-label="Photo viewer" aria-hidden="true" inert>
+    <img id="lb-img" alt="">
+    <button class="lb-x" id="lb-x" type="button">Close ✕</button>
+    <button class="lb-p" id="lb-p" type="button" aria-label="Previous photo">←</button>
+    <button class="lb-n" id="lb-n" type="button" aria-label="Next photo">→</button>
+    <span class="lb-c" id="lb-c"></span>
   </div>
 
   <div class="demo-modal" id="demo-modal" hidden role="dialog" aria-modal="true" aria-label="ORDER STUB animated demo">
@@ -597,7 +659,7 @@
     // ====================================================================
     //  shared state + hooks filled in by the 3D scene
     // ====================================================================
-    const state = { stage: 0, drag: 0, active: -1, hover: -1, panel: false, indexOpen: false, demo: false, scene: false };
+    const state = { about: false, stage: 0, drag: 0, active: -1, hover: -1, panel: false, indexOpen: false, demo: false, scene: false };
     const api = { goStage() {}, setPanel() {} };
     $('#c-tot').textContent = pad2(N);
     $('#meta-n').textContent = `${N} nodes`;
@@ -698,6 +760,7 @@
     const indexEl = $('#index');
     function openIndex() {
       if (state.panel) closeDetail();
+      if (state.about) closeAbout(true);
       state.indexOpen = true;
       lastFocus = document.activeElement;
       indexEl.removeAttribute('inert'); indexEl.setAttribute('aria-hidden', 'false'); indexEl.classList.add('open');
@@ -720,12 +783,65 @@
     demoModal.addEventListener('click', e => { if (e.target.closest('[data-demo-close]')) closeDemo(); });
 
     $('#open-app').addEventListener('click', () => { if (state.active >= 1) openDetail(state.active - 1); else api.goStage(1); });
-    $('#brand').addEventListener('click', e => { e.preventDefault(); if (state.scene) api.goStage(0); });
+    $('#brand').addEventListener('click', e => { e.preventDefault(); closeAbout(); if (state.scene) api.goStage(0); });
+
+    // ---------------- About + photo gallery (a.jpg, b.jpg, c.jpg ...) ----------------
+    const aboutEl = $('#about'), galEl = $('#ab-gal'), lb = $('#lb'), lbImg = $('#lb-img'), lbC = $('#lb-c');
+    let photos = null, lbIndex = -1, galObserver = null, aboutFocus = null;
+    const PHOTO_EXTS = ['jpg', 'JPG', 'jpeg', 'JPEG', 'png', 'PNG', 'webp'];
+    const probe = src => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
+    async function loadPhotos() {
+      const found = [];
+      for (const L of 'abcdefghijklmnopqrstuvwxyz') {
+        let hit = null;
+        for (const ext of PHOTO_EXTS) { const src = `${L}.${ext}`, im = await probe(src); if (im) { hit = { L, src, w: im.naturalWidth, h: im.naturalHeight }; break; } }
+        if (!hit) break;
+        found.push(hit);
+      }
+      return found;
+    }
+    function renderGallery() {
+      galEl.innerHTML = photos.length ? photos.map((p, i) => `<button class="ab-ph" type="button" data-i="${i}" aria-label="Open photo ${p.L.toUpperCase()}"><img src="${p.src}" width="${p.w}" height="${p.h}" loading="lazy" alt="Steven Vasquez, photo ${p.L.toUpperCase()}"><em>Photo ${p.L.toUpperCase()}</em></button>`).join('') : '<div class="ab-empty">Photos coming soon</div>';
+      galObserver?.disconnect();
+      galObserver = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); galObserver.unobserve(en.target); } }), { root: aboutEl, threshold: .1 });
+      galEl.querySelectorAll('.ab-ph').forEach((f, i) => { f.style.transitionDelay = (i % 2) * 120 + 'ms'; galObserver.observe(f); });
+    }
+    async function openAbout() {
+      if (state.panel) closeDetail();
+      if (state.indexOpen && !docBody.classList.contains('fallback')) closeIndex(true);
+      state.about = true; aboutFocus = document.activeElement;
+      aboutEl.removeAttribute('inert'); aboutEl.setAttribute('aria-hidden', 'false'); aboutEl.classList.add('open');
+      docBody.classList.add('locked'); aboutEl.scrollTop = 0;
+      setTimeout(() => $('#ab-close').focus({ preventScroll: true }), 150);
+      if (photos === null) { photos = []; photos = await loadPhotos(); renderGallery(); }
+    }
+    function closeAbout(silent) {
+      if (!state.about) return;
+      closeLb(); state.about = false;
+      aboutEl.classList.remove('open'); aboutEl.setAttribute('aria-hidden', 'true'); aboutEl.setAttribute('inert', '');
+      if (silent) return;
+      if (!state.panel && !state.indexOpen) docBody.classList.remove('locked');
+      aboutFocus?.focus?.({ preventScroll: true });
+    }
+    function showLb() { const p = photos[lbIndex]; lbImg.src = p.src; lbImg.alt = `Steven Vasquez, photo ${p.L.toUpperCase()}`; lbC.textContent = `${pad2(lbIndex + 1)} / ${pad2(photos.length)}`; }
+    function openLb(i) { lbIndex = i; showLb(); lb.removeAttribute('inert'); lb.setAttribute('aria-hidden', 'false'); lb.classList.add('open'); $('#lb-x').focus(); }
+    function closeLb() { lbIndex = -1; lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); lb.setAttribute('inert', ''); }
+    function stepLb(d) { lbIndex = (lbIndex + d + photos.length) % photos.length; showLb(); }
+    galEl.addEventListener('click', e => { const b = e.target.closest('.ab-ph'); if (b) openLb(+b.dataset.i); });
+    $('#lb-x').addEventListener('click', closeLb);
+    $('#lb-p').addEventListener('click', () => stepLb(-1));
+    $('#lb-n').addEventListener('click', () => stepLb(1));
+    lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+    $('#open-about').addEventListener('click', () => state.about ? closeAbout() : openAbout());
+    $('#ab-close').addEventListener('click', () => closeAbout());
+    $('#ab-orbit').addEventListener('click', () => { closeAbout(); if (state.scene) api.goStage(1); });
+    $('#ab-stub').addEventListener('click', () => { closeAbout(); openDetail(Math.max(0, apps.findIndex(a => a.name === 'ORDER STUB'))); });
 
     addEventListener('keydown', e => {
+      if (lbIndex >= 0) { if (e.key === 'Escape') closeLb(); else if (e.key === 'ArrowRight') stepLb(1); else if (e.key === 'ArrowLeft') stepLb(-1); return; }
       if (e.target.matches('input, textarea')) { if (e.key === 'Escape') closeIndex(); return; }
-      if (e.key === 'Escape') { if (state.demo) closeDemo(); else if (state.panel) closeDetail(); else if (state.indexOpen) closeIndex(); return; }
-      if (!state.scene || state.panel || state.indexOpen || state.demo) return;
+      if (e.key === 'Escape') { if (state.demo) closeDemo(); else if (state.about) closeAbout(); else if (state.panel) closeDetail(); else if (state.indexOpen) closeIndex(); return; }
+      if (!state.scene || state.panel || state.indexOpen || state.demo || state.about) return;
       const cur = Math.round(state.stage + state.drag);
       if (['ArrowRight', 'ArrowDown', 'PageDown'].includes(e.key)) { e.preventDefault(); api.goStage(cur + 1); }
       else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); api.goStage(cur - 1); }
