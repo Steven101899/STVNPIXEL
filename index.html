@@ -270,4 +270,674 @@
     <section class="apps-section" id="apps" aria-labelledby="apps-title">
       <div class="wrap">
         <div class="section-head">
-          <div><div class="section-kicker">01 — 10 / The app index</div><h2 id="apps-title">Find your
+          <div><div class="section-kicker">01 — 10 / The app index</div><h2 id="apps-title">Find your app.</h2></div>
+          <p class="section-note">Search by app name, task, or feature. Hover or tap a card. Open it for specs.</p>
+        </div>
+        <div class="filter-row" role="group" aria-label="Filter applications">
+          <button class="filter-chip" type="button" data-filter="all" aria-pressed="true">All apps</button>
+          <button class="filter-chip" type="button" data-filter="photo" aria-pressed="false">Photo workflow</button>
+          <button class="filter-chip" type="button" data-filter="studio" aria-pressed="false">Studio operations</button>
+          <button class="filter-chip" type="button" data-filter="utility" aria-pressed="false">Windows utilities</button>
+        </div>
+        <div class="tools-row">
+          <span class="result-count" id="result-count" aria-live="polite">10 apps</span>
+          <label class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><input id="app-search" type="search" placeholder="Search apps or features" autocomplete="off" aria-label="Search apps or features"></label>
+        </div>
+        <div class="app-grid" id="app-grid"></div>
+      </div>
+    </section>
+  </main>
+  <div class="demo-modal" id="demo-modal" hidden role="dialog" aria-modal="true" aria-label="ORDER STUB animated demo">
+    <div class="demo-backdrop" data-demo-close></div>
+    <div class="demo-panel">
+      <div class="demo-head"><h3>ORDER STUB demo</h3><button class="demo-close" id="demo-close" type="button" data-demo-close>Close ×</button></div>
+      <iframe id="demo-frame" title="ORDER STUB animated workflow demo" loading="lazy"></iframe>
+    </div>
+  </div>
+  <footer class="wrap"><a class="brand" href="#top"><span class="brand-mark">S</span><span>STVN PIXEL</span></a><span>Photo and studio workflows · Windows utilities</span></footer>
+  <script>
+    const projects = [
+      {
+            "name": "ORDER STUB",
+            "alternate": "Studio Hub POS",
+            "category": "Photo Studio Management",
+            "group": "studio",
+            "mark": "OS",
+            "shape": "hex",
+            "color": "#66d6df",
+            "platform": "Windows 10 / 11 (64-bit)",
+            "meta": "48.2 MB installer",
+            "summary": "Keep every print job moving from intake to pickup with a synced order queue, receipts, and shift reporting.",
+            "description": "Built for busy counters where orders arrive all day. Local SQLite tracking keeps job details organized, receipt hooks support checkout, a queue display can keep customers informed, and shift reports help you close the day with fewer loose ends.",
+            "highlights": [
+                  "Intake to pickup",
+                  "Queue display support",
+                  "Shift reporting"
+            ],
+            "features": [
+                  "Track client orders in a local SQLite database instead of scattered notes or spreadsheets.",
+                  "Keep work moving across stations with a client-server queue built for printing studios.",
+                  "Use receipt-printing hooks and optional queue-display support at the counter.",
+                  "Review shift cash-drawer activity with built-in reporting.",
+                  "Designed for reliable studio operation on Windows workstations."
+            ],
+            "technical": "Python 3.11, PyQt6, SQLite3, and Inno Setup.",
+            "href": "https://drive.google.com/file/d/1fHNltMDOjPSCx-zfB45BEk6mOktzAZNM/view?usp=drive_link",
+            "cta": "Download installer"
+      },
+      {
+            "name": "ID Photo Auto-Crop",
+            "category": "Photo Studio Workflow · ID Photos",
+            "group": "photo",
+            "mark": "ID",
+            "shape": "circle",
+            "color": "#a99bea",
+            "platform": "Windows desktop app",
+            "meta": "Windows installer",
+            "summary": "Turn everyday portraits into document-ready ID photos faster: pick the document, auto-crop and align, check the measurements, then export.",
+            "description": "Upload a portrait or a whole folder, choose the country and document, and let the app detect the face, hairline, chin, and eye line before scaling and positioning the subject. Processing happens on your computer, so customer photos are not uploaded.",
+            "highlights": [
+                  "Auto-crop",
+                  "~970 document types",
+                  "JPG / PNG export"
+            ],
+            "features": [
+                  "Choose from about 168 countries and regions and roughly 970 passports, visas, national IDs, driving licences, and other document types.",
+                  "Search by country, document name, or size; each rule shows the size, resolution, and head-height range before you export.",
+                  "Set your studio standard once in Admin: head height, space above the head, eye line, background color, and DPI can be edited, renamed, backed up, and restored.",
+                  "Check head height, space above the head, eye line, and tilt with PASS/FAIL readouts and warnings for low resolution, no face, multiple faces, or a face too close to the edge.",
+                  "Replace non-compliant backgrounds, then export JPG or PNG at the exact pixel size with 300 or 600 DPI embedded where applicable."
+            ],
+            "technical": "Local Windows processing for JPG, PNG, and WEBP inputs; outputs JPG or PNG. Requirements change, so confirm final specifications with the issuing authority.",
+            "href": "https://drive.google.com/file/d/1afWSFkgGuyXSdoIBgf03DYrjVs3xdSAU/view?usp=drive_link",
+            "cta": "Download installer"
+      },
+      {
+            "name": "QuickMove Utility",
+            "category": "File Management & Automation",
+            "group": "photo",
+            "mark": "QM",
+            "shape": "tilt",
+            "color": "#c9f451",
+            "platform": "Windows 10 / 11 (64-bit)",
+            "meta": "18.5 MB installer",
+            "summary": "Point it at a busy shoot folder and pull matching RAW and JPEG files into client subfolders automatically.",
+            "description": "For high-volume sorting days, QuickMove scans the active photoshoot folder, reads four-digit references from the client list, and moves matching RAW and JPEG files where they belong—so staff spend less time hunting through folders.",
+            "highlights": [
+                  "Less manual sorting",
+                  "4-digit matching",
+                  "RAW + JPEG"
+            ],
+            "features": [
+                  "Match files against four-digit client references without combing through a full shoot folder by eye.",
+                  "Move matching RAW and JPEG images into sorted subdirectories in one batch pass.",
+                  "Keep post-production moving when a single job arrives with hundreds of frames.",
+                  "Runs as a standalone Windows executable with multithreaded file I/O."
+            ],
+            "technical": "Standalone Windows executable using multithreaded file I/O.",
+            "href": "https://drive.google.com/file/d/1YNTOwpRigxZYs_Lgi7omK_eLnfZWLa_7/view?usp=drive_link",
+            "cta": "Download installer"
+      },
+      {
+            "name": "PHOTO//SYNC",
+            "category": "Automatic Photo Workflow",
+            "group": "photo",
+            "mark": "PS",
+            "shape": "ring",
+            "color": "#ff795e",
+            "platform": "Windows desktop utility",
+            "meta": "Windows background utility",
+            "summary": "Set the source and destination once; matching print-ready photos keep moving automatically while staff serve customers.",
+            "description": "PHOTO//SYNC watches the folder you export to and moves matching files into the next step—printer input, sorting, or another handoff folder—every few seconds. Set it up in the morning and let finished prints flow all day.",
+            "highlights": [
+                  "Set-and-forget flow",
+                  "Wildcard patterns",
+                  "Runs in system tray"
+            ],
+            "features": [
+                  "Pick source and target folders with simple folder browsers—no hand-typed paths to mistype.",
+                  "Move only the files you want with wildcard patterns; print-size defaults include *2r*, *3r*, *4r*, *5r*, *6r*, and *8r*.",
+                  "Check for new matches every few seconds and move them without staff intervention.",
+                  "Keep it running quietly in the system tray, with reopen, stop, and exit controls from the tray icon.",
+                  "Validate both folders before sync starts, so files are not sent nowhere."
+            ],
+            "technical": "Windows background utility with configurable filename matching and system-tray controls.",
+            "href": "https://drive.google.com/file/d/1NdcqIQfTDKMTuMw-YKYVclHtI8HP6pbD/view?usp=drive_link",
+            "cta": "Get PHOTO//SYNC"
+      },
+      {
+            "name": "Studio Auto Watermarker",
+            "category": "Batch Photo Watermarking",
+            "group": "photo",
+            "mark": "AW",
+            "shape": "arch",
+            "color": "#ed91b9",
+            "platform": "Windows 10 / 11 (64-bit)",
+            "meta": "26.4 MB installer",
+            "summary": "Brand hundreds of photos without opening Photoshop one by one—right-click or drop a folder, and get watermarked files back fast.",
+            "description": "The app detects common print sizes and whether each image is landscape or portrait, then applies the matching white or black studio logo. Choose a new-file output to keep originals untouched, or replace in place when that is the job.",
+            "highlights": [
+                  "Right-click batching",
+                  "Automatic size match",
+                  "Originals can stay safe"
+            ],
+            "features": [
+                  "Start from Windows Explorer with one right-click dialog—even for 100+ selected files—or drag and drop into the app window.",
+                  "Recognizes common print sizes including 3R, 4R, 5R, 8×12, and 12×18, in landscape or portrait.",
+                  "Pick Save New File to protect originals, or Replace Original for a leaner folder.",
+                  "Preserve DPI, EXIF data, and ICC color profiles while exporting JPG at 95% quality.",
+                  "Keep it in the system tray, with optional startup launch for repeat jobs."
+            ],
+            "technical": "Python image processing with Windows Explorer context-menu integration and system-tray support.",
+            "href": "https://drive.google.com/file/d/19z7h_t1mrfSuk8krjsY6IkhFPYT7_xG3/view?usp=drive_link",
+            "cta": "Download installer"
+      },
+      {
+            "name": "Album Proofer",
+            "category": "Photo Studio Workflow · Album Proofing",
+            "group": "photo",
+            "mark": "AP",
+            "shape": "cut",
+            "color": "#f2a06c",
+            "platform": "Windows recommended; editor also runs with Python 3, PySide6, and Pillow",
+            "meta": "Non-destructive exports",
+            "summary": "Send clients polished album proofs without another Photoshop round-trip: add page numbers and your watermark, preview, export, share.",
+            "description": "Choose finished spreads, pick a saved profile, and export protected proof files ready for chat apps, email, or cloud links. Originals stay unchanged while clients review the design—not the editable source files.",
+            "highlights": [
+                  "Page labels",
+                  "Custom watermark",
+                  "Export profiles"
+            ],
+            "features": [
+                  "Number pages automatically; cover files can become Front Cover or Back Cover, with one-key switching between spread and cover views.",
+                  "Repeat your studio name or logo as a diagonal watermark with adjustable size, opacity, angle, and spacing.",
+                  "Save profiles such as HD Share, Email Proof, or Original Resolution with export size and JPEG quality built in.",
+                  "Preview in grid or full-size view before anything is sent.",
+                  "Select images in Explorer, choose a profile, and receive proofs in a Proofs folder—copied and ready to share."
+            ],
+            "technical": "Windows is recommended for the Explorer right-click workflow; the editor also runs with Python 3, PySide6, and Pillow.",
+            "href": "https://drive.google.com/file/d/11n-oFTIzXtuVtuMXPdnvS34KGw0SurWZ/view?usp=drive_link",
+            "cta": "Get Album Proofer"
+      },
+      {
+            "name": "Perfect Image Gallery",
+            "alternate": "Perfect Image Studio",
+            "category": "Backdrop Gallery & Restoration Portfolio",
+            "group": "photo",
+            "mark": "PI",
+            "shape": "diamond",
+            "color": "#77c99d",
+            "platform": "Windows desktop",
+            "meta": "Windows installer",
+            "summary": "Show clients backdrop choices and restoration results from one tidy viewer—browse by package or color, then compare before and after.",
+            "description": "Perfect Image Gallery brings the backdrop wall and the restoration portfolio onto one screen. Staff can pull up options with a client, zoom in for a closer look, and present the transformation without digging through folders.",
+            "highlights": [
+                  "Backdrop browser",
+                  "Before / after",
+                  "Admin mode"
+            ],
+            "features": [
+                  "Browse plain backdrops together or gather smokey and textured options by package, color, or category filters such as Solo, Kada, Baby, Family, and Couple.",
+                  "Open a restoration project card and drag the before/after slider, or drop into full-screen focus for a closer look.",
+                  "Use Admin Mode to drag photos into folders and manage categories; switch it off for a clean read-only viewer at the counter.",
+                  "Refresh instantly when new files are added; thumbnails preserve aspect ratio and EXIF rotation, with caching for larger folders.",
+                  "Install it per user or run it portably from a USB drive or desktop, depending on how the studio machine is set up."
+            ],
+            "technical": "Windows studio viewer with folder-based photo organization and cached thumbnails.",
+            "href": "https://drive.google.com/file/d/1K3xTO16ubG5AgjBODWQajxhds5Dq-0rY/view?usp=drive_link",
+            "cta": "Download installer"
+      },
+      {
+            "name": "Folder Sequence Tool",
+            "category": "Windows Utility · File Management",
+            "group": "utility",
+            "mark": "FS",
+            "shape": "square",
+            "color": "#f3ca59",
+            "platform": "Windows 10 / 11",
+            "meta": "No admin rights needed",
+            "summary": "Create 1–30, A–Z, or AA–AZ folder sets in one click, or renumber and re-letter existing folders without overwrite headaches.",
+            "description": "Type a range and click once instead of creating folders by hand. Existing folders are skipped during creation, and renames use a safe two-step process so shifting names back and forth does not trigger collisions.",
+            "highlights": [
+                  "Number / letter ranges",
+                  "Natural sorting",
+                  "Undo last action"
+            ],
+            "features": [
+                  "Create numbered or lettered folders in bulk; numbers and letters are detected automatically, and case is preserved.",
+                  "Rename subfolders to letters with natural sorting—folder 2 lands before folder 10, and sequences continue Z, AA, AB.",
+                  "Convert lettered folders back to numbers in the right order.",
+                  "Avoid “already exists” errors with a temporary-name rename step.",
+                  "Undo the last action in one click, and add or remove the Explorer right-click entry from inside the app."
+            ],
+            "technical": "Standalone Windows utility with optional Explorer right-click integration for the current user; no administrator rights required.",
+            "href": "mailto:support@stvnpixel.com?subject=Folder%20Sequence%20Tool%20installer%20link",
+            "cta": "Request installer link"
+      },
+      {
+            "name": "Printer Switcher",
+            "category": "System Tray Utility",
+            "group": "studio",
+            "mark": "PR",
+            "shape": "hex",
+            "color": "#72b8e8",
+            "platform": "Windows 10 / 11 (64-bit)",
+            "meta": "12.1 MB installer",
+            "summary": "Stop digging through Windows Settings between print jobs—switch the default printer from the tray in one click.",
+            "description": "Built for counters with more than one printer in play—thermal receipt printers, ID dye-sub printers, and large-format plotters—without the Settings detour every time the job changes.",
+            "highlights": [
+                  "One-click tray switch",
+                  "Built for busy counters",
+                  "Thermal · dye-sub · plotter"
+            ],
+            "features": [
+                  "Change the default printer from the system tray instead of opening Windows Settings.",
+                  "Keep thermal, dye-sub, and large-format devices ready for the next job type.",
+                  "Uses native Windows APIs with a quiet tray presence that stays out of the way."
+            ],
+            "technical": "Native Windows API bindings with system-tray controls.",
+            "href": "https://drive.google.com/file/d/1ZlC-5isc-9jCPyBa6AtbtvHL816L56xP/view?usp=sharing",
+            "cta": "Download installer"
+      },
+      {
+            "name": "SV TASKBAR",
+            "category": "Taskbar Personalization & Mini-Games",
+            "group": "utility",
+            "mark": "SV",
+            "shape": "bean",
+            "color": "#8b9bff",
+            "platform": "Windows 10 (64-bit)",
+            "meta": "16.8 MB installer",
+            "summary": "A playful Windows 10 taskbar overlay with animated scenes and built-in mini-games—controlled entirely from the tray.",
+            "description": "SV TASKBAR turns the taskbar into a living scene or a tiny arcade, with crossfades, scheduling, edge-fade control, and optional front/behind layering. It is the fun extra on a personal or counter PC—not another production workflow to learn.",
+            "highlights": [
+                  "20 scenes & games",
+                  "Auto-rotate scheduling",
+                  "Resizable overlay"
+            ],
+            "features": [
+                  "Pick from 20 built-in animations, from ambient scenes to playable Pac-Man, Snake, Tron Light Cycles, racing, platformer, and space-shooter styles.",
+                  "Turn on playable mode and use arrow keys or WASD to play right on the taskbar.",
+                  "Crossfade manually or auto-rotate from every 5 seconds to an hour, with random order and scene filtering.",
+                  "Tune edge fade, choose front or behind the taskbar icons, and shrink the overlay away from pinned apps and the clock; settings save locally."
+            ],
+            "technical": "Windows 10 transparent overlay with 2D canvas rendering and local configuration persistence.",
+            "href": "https://drive.google.com/file/d/1doYgPClxFLzLupVG_68N5B7H1VinQAcw/view?usp=drive_link",
+            "cta": "Download installer"
+      }
+    ];
+    const appIcons = {
+      'ORDER STUB': 'ORDER%20STUB.png',
+      'ID Photo Auto-Crop': 'ID%20Photo%20Auto-Crop.png',
+      'QuickMove Utility': 'QuickMove%20Utility.png',
+      'PHOTO//SYNC': 'PHOTOSYNC.png',
+      'Studio Auto Watermarker': 'Studio%20Auto%20Watermarker.png',
+      'Album Proofer': 'Album%20Proofer.png',
+      'Perfect Image Gallery': 'Perfect%20Image%20Gallery.png',
+      'Folder Sequence Tool': 'Folder%20Sequence%20Tool.png',
+      'Printer Switcher': 'Printer%20Switcher.png',
+      'SV TASKBAR': 'SVTASKBAR.png'
+    };
+    const ambientCanvas = document.getElementById('ambient-bg');
+    const spotlightEl = document.getElementById('spotlight');
+    const featuredNames = ['ID Photo Auto-Crop', 'Studio Auto Watermarker', 'ORDER STUB', 'QuickMove Utility', 'PHOTO//SYNC', 'Album Proofer', 'Perfect Image Gallery', 'Printer Switcher', 'SV TASKBAR', 'Folder Sequence Tool'];
+    let spotlightIndex = 0;
+    let spotlightTimer = null;
+    let spotlightPaused = false;
+    const reducedMotionGlobal = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const grid = document.getElementById('app-grid');
+    const search = document.getElementById('app-search');
+    const count = document.getElementById('result-count');
+    let activeFilter = 'all';
+    let mapInstance = null;
+    const slugify = value => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    }
+    function renderMarkHtml(app, className) {
+      const iconFile = appIcons[app.name];
+      if (!iconFile) return escapeHtml(app.mark);
+      return `<img class="${className}" src="${iconFile}" alt="${escapeHtml(app.name)} icon" data-fallback="${escapeHtml(app.mark)}" onload="this.parentElement.classList.remove('shape-hex','shape-circle','shape-tilt','shape-ring','shape-diamond','shape-square','shape-arch','shape-cut','shape-bean'); this.parentElement.classList.add('shape-icon');" onerror="this.parentElement.textContent=this.dataset.fallback;">`;
+    }
+    function selectApp(app, { scroll = false, open = false, syncSearch = true } = {}) {
+      activeFilter = 'all';
+      document.querySelectorAll('.filter-chip').forEach(chip => chip.setAttribute('aria-pressed', String(chip.dataset.filter === 'all')));
+      if (syncSearch) search.value = app.name;
+      renderProjects();
+      const card = document.getElementById(`app-${slugify(app.name)}`);
+      if (!card) return;
+      card.classList.add('is-selected');
+      const details = card.querySelector('details');
+      if (open && details) details.open = true;
+      if (scroll) card.scrollIntoView({ behavior: reducedMotionGlobal.matches ? 'auto' : 'smooth', block: 'center' });
+      window.setTimeout(() => card.classList.remove('is-selected'), 1800);
+    }
+    function setSpotlight(index, restart = true) {
+      spotlightIndex = (index + featuredNames.length) % featuredNames.length;
+      const app = projects.find(item => item.name === featuredNames[spotlightIndex]) || projects[0];
+      spotlightEl.style.setProperty('--spot-accent', app.color);
+      const spotMark = document.getElementById('spot-mark');
+      spotMark.innerHTML = renderMarkHtml(app, 'spot-icon');
+      spotMark.className = `spot-mark shape-${app.shape}`;
+      document.getElementById('spot-kicker').textContent = app.category;
+      document.getElementById('spot-title').textContent = app.name;
+      document.getElementById('spot-summary').textContent = app.summary;
+      document.getElementById('spot-highlights').innerHTML = app.highlights.map(item => `<span class="spot-highlight">${escapeHtml(item)}</span>`).join('');
+      document.getElementById('spot-index').textContent = String(spotlightIndex + 1).padStart(2, '0');
+      document.getElementById('spot-meta').textContent = `${app.platform} · ${app.meta || ''}`;
+      const cta = document.getElementById('spot-cta');
+      cta.href = app.href;
+      cta.textContent = `${app.cta} ↗`;
+      if (/^https?:/i.test(app.href)) { cta.target = '_blank'; cta.rel = 'noopener noreferrer'; } else { cta.removeAttribute('target'); cta.removeAttribute('rel'); }
+      spotlightEl.classList.add('is-fading');
+      requestAnimationFrame(() => spotlightEl.classList.remove('is-fading'));
+      const fill = document.getElementById('spot-progress-fill');
+      fill.style.width = '0%';
+      if (restart && !reducedMotionGlobal.matches && !spotlightPaused) {
+        window.clearInterval(spotlightTimer);
+        requestAnimationFrame(() => { fill.style.width = '100%'; });
+        spotlightTimer = window.setInterval(() => setSpotlight(spotlightIndex + 1), 3200);
+      }
+    }
+    function attachCardInteractions() {
+      document.querySelectorAll('.app-card').forEach(card => {
+        if (card.dataset.tiltAttached) return;
+        card.dataset.tiltAttached = 'true';
+        card.addEventListener('pointermove', event => {
+          const rect = card.getBoundingClientRect();
+          const px = (event.clientX - rect.left) / rect.width;
+          const py = (event.clientY - rect.top) / rect.height;
+          card.classList.add('is-tilting');
+          card.style.setProperty('--mx', `${px * 100}%`);
+          card.style.setProperty('--my', `${py * 100}%`);
+          if (!reducedMotionGlobal.matches && event.pointerType === 'mouse') {
+            card.style.setProperty('--ry', `${(px - .5) * 4}deg`);
+            card.style.setProperty('--rx', `${(.5 - py) * 4}deg`);
+          }
+        });
+        card.addEventListener('pointerleave', () => {
+          card.classList.remove('is-tilting');
+          card.style.setProperty('--rx', '0deg');
+          card.style.setProperty('--ry', '0deg');
+        });
+      });
+    }
+    function renderProjects(query = search.value) {
+      const q = query.trim().toLowerCase();
+      const matches = projects.filter(app => {
+        const searchable = [app.name, app.alternate || '', app.category, app.platform, app.meta, app.summary, app.description, app.technical, ...app.highlights, ...app.features].join(' ').toLowerCase();
+        const groupMatch = activeFilter === 'all' || app.group === activeFilter;
+        return groupMatch && searchable.includes(q);
+      });
+      count.textContent = `${matches.length} ${matches.length === 1 ? 'app' : 'apps'}`;
+      if (!matches.length) {
+        grid.innerHTML = '<div class="empty-state">No apps match that search. Try a different name, task, or feature.</div>';
+        return;
+      }
+      grid.innerHTML = matches.map(app => {
+        const index = String(projects.indexOf(app) + 1).padStart(2, '0');
+        const external = /^https?:/i.test(app.href);
+        const tags = app.highlights.map(item => `<span class="feature-tag">${escapeHtml(item)}</span>`).join('');
+        const features = app.features.map(item => `<li>${escapeHtml(item)}</li>`).join('');
+        return `<article id="app-${slugify(app.name)}" class="app-card" style="--app-accent:${escapeHtml(app.color)}">
+          <div class="card-top"><span class="app-index">APP ${index}</span><span class="app-mark shape-${escapeHtml(app.shape)}" aria-hidden="true">${renderMarkHtml(app, 'app-icon')}</span></div>
+          <span class="app-category">${escapeHtml(app.category)}</span>
+          <h3>${escapeHtml(app.name)}</h3>
+          ${app.alternate ? `<p class="alt-name">Also listed as ${escapeHtml(app.alternate)}</p>` : ''}
+          <p class="app-summary">${escapeHtml(app.summary)}</p>
+          <div class="feature-tags" aria-label="Highlights">${tags}</div>
+          <div class="app-meta"><span class="meta-chip">${escapeHtml(app.platform)}</span>${app.meta ? `<span class="meta-chip">${escapeHtml(app.meta)}</span>` : ''}</div>
+          <div class="card-actions">
+            <a class="app-cta" href="${escapeHtml(app.href)}" ${external ? 'target="_blank" rel="noopener noreferrer"' : ''}>${escapeHtml(app.cta)} <span aria-hidden="true">↗</span></a>
+            ${app.name === 'ORDER STUB' ? '<button class="demo-button" type="button" data-demo-open>▶ Watch demo</button>' : ''}
+            <details class="details"><summary>Full details &amp; specs</summary><div class="details-body"><p>${escapeHtml(app.description)}</p><h4>Features</h4><ul>${features}</ul><h4>Technical notes</h4><p class="technical">${escapeHtml(app.technical)}</p></div></details>
+          </div>
+        </article>`;
+      }).join('');
+      attachCardInteractions();
+    }
+    search.addEventListener('input', event => renderProjects(event.target.value));
+    document.querySelectorAll('.filter-chip').forEach(button => button.addEventListener('click', () => {
+      activeFilter = button.dataset.filter;
+      document.querySelectorAll('.filter-chip').forEach(chip => chip.setAttribute('aria-pressed', String(chip === button)));
+      renderProjects();
+    }));
+    renderProjects();
+    document.addEventListener('toggle', event => {
+      const details = event.target;
+      if (details.tagName === 'DETAILS' && details.open) {
+        document.querySelectorAll('details.details[open]').forEach(other => { if (other !== details) other.open = false; });
+      }
+    }, true);
+    const demoModal = document.getElementById('demo-modal');
+    const demoFrame = document.getElementById('demo-frame');
+    function openDemo() {
+      demoModal.hidden = false;
+      demoFrame.src = 'order-stub-demo.html';
+      document.body.style.overflow = 'hidden';
+      document.getElementById('demo-close').focus();
+    }
+    function closeDemo() {
+      demoModal.hidden = true;
+      demoFrame.removeAttribute('src');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('click', event => {
+      if (event.target.closest('[data-demo-open]')) openDemo();
+      if (event.target.closest('[data-demo-close]')) closeDemo();
+    });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && !demoModal.hidden) closeDemo(); });
+    setSpotlight(0, false);
+    document.getElementById('spot-prev').addEventListener('click', () => setSpotlight(spotlightIndex - 1));
+    document.getElementById('spot-next').addEventListener('click', () => setSpotlight(spotlightIndex + 1));
+    document.getElementById('spot-card').addEventListener('click', () => {
+      const app = projects.find(item => item.name === featuredNames[spotlightIndex]) || projects[0];
+      selectApp(app, { scroll: true, open: true });
+    });
+    spotlightEl.addEventListener('pointerenter', () => { spotlightPaused = true; spotlightEl.classList.add('paused'); window.clearInterval(spotlightTimer); });
+    spotlightEl.addEventListener('pointerleave', () => { spotlightPaused = false; spotlightEl.classList.remove('paused'); setSpotlight(spotlightIndex); });
+    spotlightEl.addEventListener('pointermove', event => {
+      const rect = spotlightEl.getBoundingClientRect();
+      spotlightEl.style.setProperty('--mx', `${((event.clientX - rect.left) / rect.width) * 100}%`);
+      spotlightEl.style.setProperty('--my', `${((event.clientY - rect.top) / rect.height) * 100}%`);
+    });
+
+    // Interactive p5.js hero: a small orbit map, seeded for consistent placement.
+    p5.disableFriendlyErrors = true;
+    const sketch = p => {
+      let nodes = [];
+      let elapsed = 0;
+      let currentPoints = [];
+      let hoveredIndex = -1;
+      let reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      p.setup = () => {
+        const host = document.getElementById('orbit-map');
+        const canvas = p.createCanvas(host.clientWidth, host.clientHeight);
+        canvas.parent(host);
+        canvas.elt.setAttribute('aria-hidden', 'true');
+        p.pixelDensity(1);
+        p.colorMode(p.HSB, 360, 100, 100, 100);
+        p.randomSeed(91527);
+        p.noiseSeed(91527);
+        p.frameRate(reduced ? 1 : 45);
+        nodes = projects.map((app, i) => ({
+          a: (p.TWO_PI * i / projects.length) - p.HALF_PI,
+          phase: p.random(p.TWO_PI),
+          ring: i % 3,
+          size: p.random(5, 8),
+          color: p.color(app.color)
+        }));
+      };
+      p.draw = () => {
+        const w = p.width, h = p.height;
+        if (!reduced) elapsed += 0.016;
+        p.background(218, 32, 8);
+        p.noStroke();
+        // Quiet drafting grid.
+        p.stroke(188, 28, 58, 20);
+        p.strokeWeight(1);
+        for (let x = 20; x < w; x += 28) p.line(x, 0, x, h);
+        for (let y = 18; y < h; y += 28) p.line(0, y, w, y);
+        const cx = w * 0.52, cy = h * 0.48;
+        const rx = Math.min(w * 0.35, h * 0.43), ry = Math.min(h * 0.34, w * 0.22);
+        // Orbit paths.
+        p.noFill();
+        p.stroke(188, 32, 85, 32);
+        p.strokeWeight(1);
+        p.ellipse(cx, cy, rx * 2, ry * 2);
+        p.ellipse(cx, cy, rx * 1.38, ry * 1.38);
+        p.ellipse(cx, cy, rx * .72, ry * .72);
+        const points = nodes.map((n, i) => {
+          const drift = reduced ? 0 : Math.sin(elapsed + n.phase) * 0.045;
+          const angle = n.a + drift;
+          const scale = [1, .69, .36][n.ring];
+          return { x: cx + Math.cos(angle) * rx * scale, y: cy + Math.sin(angle) * ry * scale, node: n, i };
+        });
+        currentPoints = points;
+        // Connect each small orbit to the hub and its neighbour.
+        p.stroke(188, 42, 98, 54);
+        p.strokeWeight(1);
+        points.forEach((pt, i) => {
+          p.line(cx, cy, pt.x, pt.y);
+          if (i % 3 === 0) p.line(pt.x, pt.y, points[(i + 1) % points.length].x, points[(i + 1) % points.length].y);
+        });
+        // Pointer is a gentle locator, not a target.
+        const pointerActive = p.mouseX >= 0 && p.mouseX <= w && p.mouseY >= 0 && p.mouseY <= h;
+        points.forEach((pt, i) => {
+          const d = pointerActive ? p.dist(p.mouseX, p.mouseY, pt.x, pt.y) : 999;
+          const near = d < 48;
+          hoveredIndex = near ? i : hoveredIndex;
+          p.noStroke();
+          p.fill(pt.node.color);
+          p.circle(pt.x, pt.y, near ? pt.node.size * 2.4 : pt.node.size);
+          if (near) {
+            p.noFill(); p.stroke(188, 30, 100, 65); p.circle(pt.x, pt.y, 24);
+          }
+        });
+        p.noStroke();
+        p.fill(188, 74, 100, 100);
+        p.circle(cx, cy, 11);
+        p.fill(0, 0, 100, 89);
+        p.textAlign(p.CENTER, p.CENTER);
+        p.textFont('Arial');
+        p.textStyle(p.BOLD);
+        p.textSize(Math.max(10, Math.min(w, h) * .035));
+        p.text('STVN', cx, cy + 29);
+        p.textStyle(p.NORMAL);
+        p.fill(0, 0, 100, 58);
+        p.textSize(9);
+        p.text('10 APPS', cx, cy + 43);
+        p.textAlign(p.LEFT, p.TOP);
+        p.fill(0, 0, 100, 70);
+        p.textSize(9);
+        p.text('01 — 10', 18, 18);
+        p.textAlign(p.RIGHT, p.TOP);
+        p.text('APP MAP', w - 18, 18);
+        const tip = document.getElementById('map-tip');
+        const activeIndex = pointerActive ? points.reduce((best, point, index) => p.dist(p.mouseX, p.mouseY, point.x, point.y) < 48 ? index : best, -1) : -1;
+        if (activeIndex >= 0) {
+          const active = points[activeIndex];
+          tip.textContent = projects[active.i].name;
+          tip.style.left = `${active.x}px`; tip.style.top = `${active.y}px`;
+          tip.classList.add('visible');
+        } else tip.classList.remove('visible');
+      };
+      p.mousePressed = () => {
+        if (p.mouseX < 0 || p.mouseX > p.width || p.mouseY < 0 || p.mouseY > p.height) return;
+        let nearest = null, nearestDistance = Infinity;
+        currentPoints.forEach(point => {
+          const distance = p.dist(p.mouseX, p.mouseY, point.x, point.y);
+          if (distance < nearestDistance) { nearest = point; nearestDistance = distance; }
+        });
+        if (!nearest || nearestDistance > 30) return;
+        selectApp(projects[nearest.i], { scroll: true, open: true });
+      };
+      p.windowResized = () => {
+        const host = document.getElementById('orbit-map');
+        p.resizeCanvas(host.clientWidth, host.clientHeight);
+        p.redraw();
+      };
+    };
+    mapInstance = new p5(sketch);
+    const motionToggle = document.getElementById('motion-toggle');
+    motionToggle.addEventListener('click', () => {
+      const paused = motionToggle.getAttribute('aria-pressed') !== 'true';
+      motionToggle.setAttribute('aria-pressed', String(paused));
+      motionToggle.textContent = paused ? 'Resume motion' : 'Pause motion';
+      document.querySelector('.marquee-track').style.animationPlayState = paused ? 'paused' : 'running';
+      document.getElementById('spotlight')?.classList.toggle('paused', paused);
+      spotlightPaused = paused || spotlightPaused;
+      if (paused) { window.clearInterval(spotlightTimer); document.body.classList.add('paused-ambient'); mapInstance.noLoop(); }
+      else { document.body.classList.remove('paused-ambient'); mapInstance.loop(); if (!reducedMotionGlobal.matches) setSpotlight(spotlightIndex); }
+    });
+    // Ambient constellation field behind the whole page.
+    (() => {
+      const canvas = ambientCanvas;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      let stars = [];
+      let frame = 0;
+      let running = true;
+      const colors = ['#67e8f9', '#f9a8d4', '#c4b5fd', '#fef3c7'];
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.6);
+        canvas.width = Math.round(window.innerWidth * dpr);
+        canvas.height = Math.round(window.innerHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const count = Math.max(34, Math.min(90, Math.round(window.innerWidth / 18)));
+        stars = Array.from({ length: count }, (_, i) => ({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          vx: (Math.random() - .5) * .55,
+          vy: (Math.random() - .5) * .42,
+          r: .8 + Math.random() * 1.7,
+          phase: Math.random() * Math.PI * 2,
+          color: colors[i % colors.length]
+        }));
+      }
+      function draw(time) {
+        if (!running || reducedMotionGlobal.matches) return;
+        frame++;
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        ctx.lineWidth = 1;
+        for (let i = 0; i < stars.length; i++) {
+          const a = stars[i];
+          for (let j = i + 1; j < stars.length; j++) {
+            const b = stars[j];
+            const dx = a.x - b.x, dy = a.y - b.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 135) {
+              ctx.strokeStyle = `rgba(103,232,249,${(1 - dist / 135) * .12})`;
+              ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+            }
+          }
+        }
+        stars.forEach(star => {
+          star.x += star.vx; star.y += star.vy;
+          if (star.x < -20) star.x = window.innerWidth + 20;
+          if (star.x > window.innerWidth + 20) star.x = -20;
+          if (star.y < -20) star.y = window.innerHeight + 20;
+          if (star.y > window.innerHeight + 20) star.y = -20;
+          const twinkle = .55 + Math.sin(time * .0022 + star.phase) * .35;
+          ctx.globalAlpha = twinkle;
+          ctx.fillStyle = star.color;
+          ctx.shadowColor = star.color; ctx.shadowBlur = 8;
+          ctx.beginPath(); ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+        if (running && !reducedMotionGlobal.matches) requestAnimationFrame(draw);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+      if (!reducedMotionGlobal.matches) requestAnimationFrame(draw);
+      const stopAmbient = () => { if (document.getElementById('motion-toggle')?.getAttribute('aria-pressed') === 'true') { running = false; ctx.clearRect(0, 0, window.innerWidth, window.innerHeight); } };
+      const resumeAmbient = () => { if (!running && !reducedMotionGlobal.matches) { running = true; requestAnimationFrame(draw); } };
+      document.getElementById('motion-toggle')?.addEventListener('click', () => {
+        const paused = document.getElementById('motion-toggle').getAttribute('aria-pressed') === 'true';
+        if (paused) stopAmbient(); else resumeAmbient();
+      });
+    })();
+  </script>
+</body>
+</html>
