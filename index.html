@@ -565,18 +565,18 @@
             "href": "https://drive.google.com/file/d/1doYgPClxFLzLupVG_68N5B7H1VinQAcw/view?usp=drive_link",
             "cta": "Download installer"
       }
-];
+    ];
     const appIcons = {
-      'ORDER STUB': 'order-stub.png',
-      'ID Photo Auto-Crop': 'id-photo-auto-crop.png',
-      'QuickMove Utility': 'quickmove-utility.png',
-      'PHOTO//SYNC': 'photo-sync.png',
-      'Studio Auto Watermarker': 'studio-auto-watermarker.png',
-      'Album Proofer': 'album-proofer.png',
-      'Perfect Image Gallery': 'perfect-image-gallery.png',
-      'Folder Sequence Tool': 'folder-sequence-tool.png',
-      'Printer Switcher': 'printer-switcher.png',
-      'SV TASKBAR': 'sv-taskbar.png'
+      'ORDER STUB': 'ORDER%20STUB.png',
+      'ID Photo Auto-Crop': 'ID%20Photo%20Auto-Crop.png',
+      'QuickMove Utility': 'QuickMove%20Utility.png',
+      'PHOTO//SYNC': 'PHOTOSYNC.png',
+      'Studio Auto Watermarker': 'Studio%20Auto%20Watermarker.png',
+      'Album Proofer': 'Album%20Proofer.png',
+      'Perfect Image Gallery': 'Perfect%20Image%20Gallery.png',
+      'Folder Sequence Tool': 'Folder%20Sequence%20Tool.png',
+      'Printer Switcher': 'Printer%20Switcher.png',
+      'SV TASKBAR': 'SVTASKBAR.png'
     };
     const ambientCanvas = document.getElementById('ambient-bg');
     const spotlightEl = document.getElementById('spotlight');
@@ -614,7 +614,7 @@
       spotlightEl.style.setProperty('--spot-accent', app.color);
       const spotMark = document.getElementById('spot-mark');
       spotMark.innerHTML = appIcons[app.name]
-        ? `<img class="spot-icon" src="icons/${appIcons[app.name]}" alt="" onerror="this.style.display='none'">${escapeHtml(app.mark)}`
+        ? `<img class="spot-icon" src="${appIcons[app.name]}" alt="${escapeHtml(app.name)} icon" onerror="this.remove(); this.parentElement.textContent='${escapeHtml(app.mark)}';">`
         : escapeHtml(app.mark);
       spotMark.className = `spot-mark shape-${appIcons[app.name] ? 'icon' : app.shape}`;
       document.getElementById('spot-kicker').textContent = app.category;
@@ -679,7 +679,7 @@
         const features = app.features.map(item => `<li>${escapeHtml(item)}</li>`).join('');
         const markShape = appIcons[app.name] ? 'icon' : app.shape;
         return `<article id="app-${slugify(app.name)}" class="app-card" style="--app-accent:${escapeHtml(app.color)}">
-          <div class="card-top"><span class="app-index">APP ${index}</span><span class="app-mark shape-${escapeHtml(markShape)}" aria-hidden="true">${appIcons[app.name] ? `<img class="app-icon" src="icons/${appIcons[app.name]}" alt="" onerror="this.style.display='none'">` : ''}${escapeHtml(app.mark)}</span></div>
+          <div class="card-top"><span class="app-index">APP ${index}</span><span class="app-mark shape-${escapeHtml(markShape)}" aria-hidden="true">${appIcons[app.name] ? `<img class="app-icon" src="${appIcons[app.name]}" alt="${escapeHtml(app.name)} icon" onerror="this.remove(); this.parentElement.textContent='${escapeHtml(app.mark)}';">` : escapeHtml(app.mark)}</span></div>
           <span class="app-category">${escapeHtml(app.category)}</span>
           <h3>${escapeHtml(app.name)}</h3>
           ${app.alternate ? `<p class="alt-name">Also listed as ${escapeHtml(app.alternate)}</p>` : ''}
